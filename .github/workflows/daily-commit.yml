@@ -1,0 +1,17 @@
+name: Daily Auto Commit
+on:
+  schedule:
+    - cron: '0 9 * * *'
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: |
+          git config user.email "your-email@gmail.com"
+          git config user.name "Jash"
+          echo "$(date)" >> .daily-log
+          git add .
+          git commit -m "Daily commit: $(date '+%Y-%m-%d')" || true
+          git push
